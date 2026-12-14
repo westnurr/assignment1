@@ -38,7 +38,7 @@ func NewCompany() *Company {
 	return &Company{make(map[uint64]Employee)}
 }
 func (c *Company) AddEmployee(id uint64, e Employee) error {
-	if _, exists := c.employees[id]; !exists {
+	if _, exists := c.employees[id]; exists {
 		return fmt.Errorf("employee with ID %d does not exist", id)
 	}
 	c.employees[id] = e
@@ -46,12 +46,14 @@ func (c *Company) AddEmployee(id uint64, e Employee) error {
 }
 func (c *Company) ListEmployees() {
 	ids := make([]uint64, 0, len(c.employees))
-	for id, _ := range c.employees {
+	for id := range c.employees {
 		ids = append(ids, id)
 	}
-	sort.Slice(ids, func(i, j int) bool { return ids[i] < ids[j] })
+	sort.Slice(ids, func(i, j int) bool {
+		return ids[i] < ids[j]
+	})
 	for _, id := range ids {
-		fmt.Println(c.employees[id].GetDetails)
+		fmt.Println(c.employees[id].GetDetails())
 	}
 }
 func RunDemo() {

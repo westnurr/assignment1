@@ -66,7 +66,7 @@ func (l *Library) ListAvailableBooks() []Book {
 func RunMenu(input *bufio.Scanner) {
 	lib := NewLibrary()
 	for {
-		fmt.Println("===Library===")
+		fmt.Println("\n===Library===")
 		fmt.Println("1. Add book 2. Borrow 3. Return 4. List available 0. Back")
 		fmt.Print("> ")
 		if !input.Scan() {
@@ -121,7 +121,7 @@ func RunMenu(input *bufio.Scanner) {
 				fmt.Println("No available books")
 			}
 			for _, book := range books {
-				fmt.Printf("%s: %s by %\n", book.ID, book.Title, book.Author)
+				fmt.Printf("%s: %s by %s\n", book.ID, book.Title, book.Author)
 			}
 		case "0":
 			return
