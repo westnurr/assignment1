@@ -24,7 +24,7 @@ func NewBankAccount(number, holder string) *BankAccount {
 		HolderName:    holder,
 	}
 }
-func (a BankAccount) Deposit(amount float64) error {
+func (a *BankAccount) Deposit(amount float64) error {
 	if amount <= 0 {
 		return fmt.Errorf("deposit amount must be greater than 0")
 	}
