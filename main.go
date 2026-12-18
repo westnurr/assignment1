@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/westnur/assignment1/bank"
-	"github.com/westnur/assignment1/company"
-	"github.com/westnur/assignment1/library"
-	"github.com/westnur/assignment1/shapes"
+	"github.com/westnurr/assignment1/bank"
+	"github.com/westnurr/assignment1/company"
+	"github.com/westnurr/assignment1/library"
+	"github.com/westnurr/assignment1/shapes"
 )
 
 func main() {

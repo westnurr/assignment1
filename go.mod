@@ -1,3 +1,3 @@
-module github.com/westnur/assignment1
+module github.com/westnurr/assignment1
 
 go 1.27.3
