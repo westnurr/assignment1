@@ -100,10 +100,10 @@ func RunMenu(input *bufio.Scanner) {
 			if !input.Scan() {
 				return
 			}
-			if err := lib.ReturnBook(strings.TrimSpace(input.Text())); err != nil {
+			if err := lib.BorrowBook(strings.TrimSpace(input.Text())); err != nil {
 				fmt.Println("Error", err)
 			} else {
-				fmt.Println("Book returned")
+				fmt.Println("Book borrowed")
 			}
 		case "3":
 			fmt.Print("Book ID: ")
