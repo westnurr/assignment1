@@ -39,7 +39,7 @@ func NewCompany() *Company {
 }
 func (c *Company) AddEmployee(id uint64, e Employee) error {
 	if _, exists := c.employees[id]; exists {
-		return fmt.Errorf("employee with ID %d does not exist", id)
+		return fmt.Errorf("employee with ID %d already exists", id)
 	}
 	c.employees[id] = e
 	return nil
