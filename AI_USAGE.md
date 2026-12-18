@@ -1,0 +1,2 @@
+# AI Usage
+I used ChatGPT to understand the code architecture, the project requirements, and what I needed to do for each exercise. It helped me draft Go code and write the README file. It also helped me understand Git commands and how the different packages work.
