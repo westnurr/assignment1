@@ -1,3 +1,31 @@
+# Decisions
+
+## 1. Map and slice
+
+In `library/library.go`, I use a map to store books by ID.
+This makes it easy to find books and check for duplicate IDs.
+In `bank/bank.go`, I use a slice to keep transactions in order.
+If I swapped them, finding books would require searching a slice, and the map would not preserve transaction order.
+
+## 2. Pointer receiver
+
+In `bank/bank.go`, `Deposit()` uses a pointer receiver because it changes the account balance and transaction history.
+With a value receiver, the balance would change only in a copy of the account.
+I can check this by depositing 100 and calling `GetBalance()` on the same account.
+
+## 3. Employee interface
+
+In `company/company.go`, the map stores values of type `Employee`.
+Both `FullTimeEmployee` and `PartTimeEmployee` implement `GetDetails()`.
+When `ListEmployees()` calls this method, Go uses the implementation for the actual employee type.
+
+## 4. Listing books in insertion order
+
+A map does not preserve the order in which books were added.
+I would add an `IDs []string` field to the `Library` struct in `library/library.go`.
+`AddBook()` would append each new ID to this slice.
+`ListAvailableBooks()` would follow the IDs in order and return only books that are not borrowed.
+
 ## Checkpoint – week 2 practice, 18.12.2026
 
 Nurassyl, SE-2536. Reviewer: Nurken.
@@ -76,4 +104,5 @@ Nothing found in class.
 
 ### What I changed after the checkpoint
 
-Everything was correct, and nothing needed to be changed.
+I fixed the Library menu so that option 2 calls BorrowBook() instead of ReturnBook().
+I also corrected the duplicate employee error message in AddEmployee().
