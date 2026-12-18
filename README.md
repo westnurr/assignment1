@@ -1,4 +1,7 @@
 # Assignment 1 – Go Basics
+## Author
+ -Name: Nurassyl Ilyas
+ -Group: SE-2536
 
 ## Project Description
 
